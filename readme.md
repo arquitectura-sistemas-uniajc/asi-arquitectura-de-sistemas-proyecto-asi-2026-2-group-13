@@ -11,8 +11,8 @@
 | Nombre completo | Usuario de GitHub |
 | :--- | :--- |
 | Santiago López Ramírez | [@slopezruni](https://github.com/slopezruni) |
-| Nicol Segovia 
-| José Cárdenas 
+| Nicol Segovia - nsegovia 
+| José Cárdenas -jcardenas
 
 * **Curso:** Arquitectura de Sistemas — 2026-2
 * **Institución:** Institución Universitaria Antonio José Camacho (UNIAJC)
