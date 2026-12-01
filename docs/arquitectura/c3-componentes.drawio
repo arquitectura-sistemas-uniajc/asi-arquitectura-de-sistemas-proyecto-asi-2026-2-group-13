@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-01T20:10:00.000Z" agent="TiendaLocal" version="24.7.17" type="device">
+  <diagram id="c3-componentes" name="C3 - Componentes API">
+    <mxGraphModel dx="1400" dy="1040" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1360" pageHeight="1020" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tag_l" value="TIENDALOCAL" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0D7377;" vertex="1" parent="1">
+          <mxGeometry x="45" y="18" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_r" value="ARQUITECTURA DE SISTEMAS · UNIAJC" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#4A5568;" vertex="1" parent="1">
+          <mxGeometry x="940" y="18" width="375" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Nivel 3 | Componentes del Contenedor API REST" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=24;fontStyle=1;fontColor=#1B2A4A;" vertex="1" parent="1">
+          <mxGeometry x="45" y="42" width="760" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Descomposición interna de la API (Node.js 24 + Express): enrutamiento, controladores, compras transaccionales y acceso a datos." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#4A5568;" vertex="1" parent="1">
+          <mxGeometry x="45" y="78" width="1080" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="c_proxy" value="&lt;b&gt;Proxy Reverso&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Contenedor: Nginx 1.27]&lt;/i&gt;&lt;br&gt;Recibe tráfico en :80 y reenvía /api/* hacia la red interna." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EDF2F7;strokeColor=#A0AEC0;fontColor=#1A202C;fontFamily=Helvetica;fontSize=12;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="490" y="118" width="380" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="b_api" value="Contenedor: API REST  |  Node.js 24 + Express (Puerto interno 3000)" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#F7FAFC;strokeColor=#718096;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=16;spacingTop=10;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#2D3748;" vertex="1" parent="1">
+          <mxGeometry x="45" y="285" width="1270" height="495" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_router" value="&lt;b&gt;Enrutador HTTP y Middlewares&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Componente: Express Router · express.json()]&lt;/i&gt;&lt;br&gt;Parsea JSON, enruta endpoints /api/* y captura errores HTTP." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1463A0;strokeColor=#0C4470;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=11.5;verticalAlign=middle;spacing=8;" vertex="1" parent="b_api">
+          <mxGeometry x="435" y="30" width="400" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_health" value="&lt;b&gt;Controlador de Salud&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Componente: Módulo /api/health]&lt;/i&gt;&lt;br&gt;Retorna estado operativo e ID del contenedor para verificaciones." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2B6CB0;strokeColor=#1A365D;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=11.5;verticalAlign=middle;spacing=8;" vertex="1" parent="b_api">
+          <mxGeometry x="30" y="207" width="290" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_prod" value="&lt;b&gt;Controlador de Productos&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Componente: Módulo /api/productos]&lt;/i&gt;&lt;br&gt;Consulta y devuelve el catálogo de productos y su stock actual." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2B6CB0;strokeColor=#1A365D;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=11.5;verticalAlign=middle;spacing=8;" vertex="1" parent="b_api">
+          <mxGeometry x="490" y="207" width="290" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_ped" value="&lt;b&gt;Controlador de Pedidos&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Componente: Módulo /api/pedidos]&lt;/i&gt;&lt;br&gt;Valida payload de compra y lista el historial de órdenes." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2B6CB0;strokeColor=#1A365D;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=11.5;verticalAlign=middle;spacing=8;" vertex="1" parent="b_api">
+          <mxGeometry x="950" y="207" width="290" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_cfg" value="&lt;b&gt;Gestor de Configuración&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Componente: process.env]&lt;/i&gt;&lt;br&gt;Carga DB_HOST, DB_USER, DB_PASSWORD y PORT sin secretos en código." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#16324F;strokeColor=#0D1F33;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=11.5;verticalAlign=middle;spacing=8;" vertex="1" parent="b_api">
+          <mxGeometry x="30" y="379" width="290" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_repo" value="&lt;b&gt;Repositorio y Pool PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Componente: Cliente pg / node-postgres]&lt;/i&gt;&lt;br&gt;Gestiona el pool de conexiones y ejecuta sentencias SQL parametrizadas." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#2B6CB0;strokeColor=#1A365D;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=11.5;verticalAlign=middle;spacing=8;" vertex="1" parent="b_api">
+          <mxGeometry x="490" y="379" width="290" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp_inv" value="&lt;b&gt;Servicio de Inventario y Compras&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Componente: Lógica transaccional]&lt;/i&gt;&lt;br&gt;Ejecuta BEGIN, SELECT ... FOR UPDATE, descuenta stock y evita sobreventa." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1463A0;strokeColor=#0C4470;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=11.5;verticalAlign=middle;spacing=8;" vertex="1" parent="b_api">
+          <mxGeometry x="950" y="379" width="290" height="94" as="geometry" />
+        </mxCell>
+        <mxCell id="c_db" value="&lt;b&gt;Base de Datos&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Contenedor: PostgreSQL 17]&lt;/i&gt;&lt;br&gt;Tablas productos y pedidos con CHECK (stock &amp;gt;= 0) y transacciones ACID." style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#0D7377;strokeColor=#084C4F;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="505" y="858" width="350" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="Reenvía peticiones /api/*&lt;br&gt;&lt;b&gt;[HTTP interno :3000 · JSON]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_proxy" target="cmp_router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="GET /api/health&lt;br&gt;&lt;b&gt;[Llamada interna JS]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_router" target="cmp_health">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="420" />
+              <mxPoint x="220" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="GET /api/productos&lt;br&gt;&lt;b&gt;[Llamada interna JS]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_router" target="cmp_prod">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="GET / POST /api/pedidos&lt;br&gt;&lt;b&gt;[Llamada interna JS]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_router" target="cmp_ped">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="420" />
+              <mxPoint x="1140" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="Consulta catálogo y stock&lt;br&gt;&lt;b&gt;[Llamada async JS]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_prod" target="cmp_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Procesa compra / lista órdenes&lt;br&gt;&lt;b&gt;[Llamada async JS]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_ped" target="cmp_inv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Parámetros de conexión&lt;br&gt;&lt;b&gt;[Variables .env]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_cfg" target="cmp_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Transacción ACID&lt;br&gt;&lt;b&gt;[SQL · FOR UPDATE]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_inv" target="cmp_repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="SELECT / INSERT / UPDATE&lt;br&gt;&lt;b&gt;[TCP :5432 · PostgreSQL]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cmp_repo" target="c_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" value="Integrantes: Santiago López · Nicol Segovia · José Cárdenas  |  Reto del proyecto: el Servicio de Inventario y Compras bloquea la fila del producto en PostgreSQL para evitar sobreventa." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=10;fontColor=#4A5568;" vertex="1" parent="1">
+          <mxGeometry x="45" y="986" width="1270" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-01T19:55:00.000Z" agent="TiendaLocal" version="24.7.17" type="device">
+  <diagram id="c2-contenedores" name="C2 - Contenedores">
+    <mxGraphModel dx="1360" dy="865" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="845" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tag_l" value="TIENDALOCAL" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#0D7377;" vertex="1" parent="1">
+          <mxGeometry x="45" y="18" width="220" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="tag_r" value="ARQUITECTURA DE SISTEMAS · UNIAJC" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#4A5568;" vertex="1" parent="1">
+          <mxGeometry x="900" y="18" width="375" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="Nivel 2 | Diagrama de Contenedores" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=24;fontStyle=1;fontColor=#1B2A4A;" vertex="1" parent="1">
+          <mxGeometry x="45" y="42" width="650" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Aplicaciones, servicios y almacén de datos que conforman TiendaLocal, con tecnologías y protocolos." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=13;fontColor=#4A5568;" vertex="1" parent="1">
+          <mxGeometry x="45" y="78" width="860" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p_comp" value="&lt;b&gt;Comprador&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Persona]&lt;/i&gt;&lt;br&gt;Busca productos y realiza pedidos." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#16324F;strokeColor=#0D1F33;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="120" width="230" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="p_vend" value="&lt;b&gt;Vendedor&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Persona]&lt;/i&gt;&lt;br&gt;Gestiona catálogo y existencias." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#16324F;strokeColor=#0D1F33;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="325" y="120" width="230" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="p_adm" value="&lt;b&gt;Administrador&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Persona]&lt;/i&gt;&lt;br&gt;Supervisa salud y operación." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#16324F;strokeColor=#0D1F33;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="590" y="120" width="230" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="b_sys" value="TiendaLocal  |  Límite del sistema" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=6 4;fillColor=#F7FAFC;strokeColor=#718096;strokeWidth=2;verticalAlign=top;align=center;spacingTop=10;fontFamily=Helvetica;fontSize=13;fontStyle=1;fontColor=#2D3748;" vertex="1" parent="1">
+          <mxGeometry x="45" y="295" width="815" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="c_web" value="&lt;b&gt;Aplicación Web (Frontend)&lt;/b&gt;&lt;br&gt;&lt;i&gt;[HTML5, CSS3, JavaScript]&lt;/i&gt;&lt;br&gt;&lt;br&gt;Interfaz de catálogo, formulario de compra y listado de pedidos en el navegador." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1463A0;strokeColor=#0C4470;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12;verticalAlign=middle;spacing=8;" vertex="1" parent="b_sys">
+          <mxGeometry x="30" y="50" width="295" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_proxy" value="&lt;b&gt;Proxy Reverso&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Nginx 1.27]&lt;/i&gt;&lt;br&gt;&lt;br&gt;Único punto de entrada HTTP (puerto 80). Sirve archivos estáticos y enruta /api/*." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1463A0;strokeColor=#0C4470;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12;verticalAlign=middle;spacing=8;" vertex="1" parent="b_sys">
+          <mxGeometry x="510" y="50" width="275" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c_api" value="&lt;b&gt;API REST&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Node.js 24 + Express]&lt;/i&gt;&lt;br&gt;&lt;br&gt;Expone /api/health, /api/productos y /api/pedidos. Valida stock y ejecuta compras." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#1463A0;strokeColor=#0C4470;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12;verticalAlign=middle;spacing=8;" vertex="1" parent="b_sys">
+          <mxGeometry x="510" y="305" width="275" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="c_db" value="&lt;b&gt;Base de Datos&lt;/b&gt;&lt;br&gt;&lt;i&gt;[PostgreSQL 17]&lt;/i&gt;&lt;br&gt;&lt;br&gt;Almacena productos, stock real y pedidos con transacciones ACID. Sin acceso público." style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#0D7377;strokeColor=#084C4F;fontColor=#FFFFFF;fontFamily=Helvetica;fontSize=12;spacing=8;" vertex="1" parent="b_sys">
+          <mxGeometry x="40" y="305" width="275" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_pago" value="&lt;b&gt;Pasarela de pagos simulada&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Sistema externo · proyectado]&lt;/i&gt;&lt;br&gt;&lt;br&gt;Procesa cobros de prueba y devuelve el resultado." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EDF2F7;strokeColor=#A0AEC0;fontColor=#1A202C;fontFamily=Helvetica;fontSize=11;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="485" width="240" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="ext_mail" value="&lt;b&gt;Servicio de correo&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Sistema externo · proyectado]&lt;/i&gt;&lt;br&gt;&lt;br&gt;Envía confirmaciones de compra al comprador." style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EDF2F7;strokeColor=#A0AEC0;fontColor=#1A202C;fontFamily=Helvetica;fontSize=11;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1035" y="640" width="240" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Navega catálogo y compra&lt;br&gt;&lt;b&gt;[HTTP · HTML/JS]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.34;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_comp" target="c_web">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Gestiona productos y stock&lt;br&gt;&lt;b&gt;[HTTP · HTML/JS]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.82;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_vend" target="c_web">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="275" />
+              <mxPoint x="317" y="275" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="Consulta /api/health&lt;br&gt;&lt;b&gt;[HTTP :80 · JSON]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.55;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="p_adm" target="c_proxy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Solicita estáticos y /api/*&lt;br&gt;&lt;b&gt;[HTTP :80 · JSON]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_web" target="c_proxy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Reenvía peticiones /api/*&lt;br&gt;&lt;b&gt;[HTTP interno :3000 · JSON]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_proxy" target="c_api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Lee catálogo y reserva stock&lt;br&gt;&lt;b&gt;[TCP :5432 · SQL]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#4A5568;strokeWidth=1.8;fontFamily=Helvetica;fontSize=10.5;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_api" target="c_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="Solicita cobro&lt;br&gt;&lt;b&gt;[HTTPS · JSON]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=5 4;strokeColor=#718096;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10.5;fontColor=#4A5568;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_api" target="ext_pago">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="639" />
+              <mxPoint x="900" y="539" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="Solicita confirmación&lt;br&gt;&lt;b&gt;[SMTP · TLS]&lt;/b&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=5 4;strokeColor=#718096;strokeWidth=1.6;fontFamily=Helvetica;fontSize=10.5;fontColor=#4A5568;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.72;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_api" target="ext_mail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" value="Integrantes: Santiago López · Nicol Segovia · José Cárdenas  |  Nota: La API REST y PostgreSQL no tienen exposición pública directa; todo el tráfico externo entra por Nginx (:80)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontFamily=Helvetica;fontSize=10;fontColor=#4A5568;" vertex="1" parent="1">
+          <mxGeometry x="45" y="800" width="1230" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
