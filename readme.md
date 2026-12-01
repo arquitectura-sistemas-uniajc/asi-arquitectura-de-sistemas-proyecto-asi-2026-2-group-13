@@ -14,10 +14,10 @@
 | Nicol Segovia - nsegovia 
 | José Cárdenas -jcardenas
 
+
 * **Curso:** Arquitectura de Sistemas — 2026-2
 * **Institución:** Institución Universitaria Antonio José Camacho (UNIAJC)
 
----
 
 ## Resumen de la arquitectura
 
