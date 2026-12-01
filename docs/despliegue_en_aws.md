@@ -5,13 +5,6 @@
 - **Recursos:** `tiendalocal-vpc` (`vpc-0d88bb1cb2cd179bd`, CIDR `10.0.0.0/16`), `tiendalocal-subnet-public1-us-east-2a`, `tiendalocal-subnet-private1-us-east-2a`, `tiendalocal-rtb-public`, `tiendalocal-rtb-private1-us-east-2a`, `tiendalocal-igw`, `tiendalocal-vpce-s3`, `sg-tiendalocal-web`, `tiendalocal-web` (`t3.micro`, Ubuntu 24.04 LTS, IP privada `10.0.7.44`)
 - **Estado actual:** detenida / sin instancias en ejecución (la IP pública cambia cada vez que se enciende; durante las pruebas en EC2 la IPv4 pública asignada fue `18.119.118.249`)
 
-## Arquitectura de despliegue
-
-![Arquitectura de despliegue en AWS](arquitectura/despliegue.png)
-
-> Archivo editable en draw.io: [docs/arquitectura/despliegue.drawio](arquitectura/despliegue.drawio).
-> El despliegue corre sobre la instancia EC2 `tiendalocal-web` con Docker Compose levantando tres contenedores en redes aisladas (`tiendalocal_publica`, `tiendalocal_aplicacion` y `tiendalocal_datos`): `tiendalocal-proxy-1` (`nginx:1.27-alpine`, puerto `80:80` con `PUERTO_WEB=80`), `tiendalocal-api-1` (`tiendalocal-api:1.0`, Node.js/Express en puerto interno `3000`) y `tiendalocal-db-1` (`postgres:17-alpine` en puerto interno `5432` sin `ports:` publicados y con volumen persistente `tiendalocal_datos`).
-
 ## Grupo de seguridad (`sg-tiendalocal-web`)
 
 | Tipo | Puerto | Origen | Justificación |
